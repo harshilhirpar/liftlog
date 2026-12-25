@@ -26,6 +26,8 @@ export async function tooMany(req: Request, scope: string) {
   return (await col.countDocuments({ key, at: { $gt: new Date(Date.now() - 900_000) } })) > 10;
 }
 
+
+// something
 export function parseSet(b: Record<string, unknown>) {
   const weightKg = b.weightKg, reps = b.reps, date = b.date;
   if (typeof weightKg !== "number" || !(weightKg >= 0 && weightKg <= 1000)) return "Enter a weight between 0 and 1000 kg";
